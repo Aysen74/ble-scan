@@ -19,10 +19,10 @@
         {% for d in devices %}
         <tr>
             <td>{{ d.name or 'Unknown' }}</td>
-            <td>{{ d.macs[0] if d.macs else 'N/A' }}</td>
-            <td>{{ d.vendor }}</td>
+            <td>{{ d.macs[0] if d.macs is defined and d.macs else 'N/A' }}</td>
+            <td>{{ d.vendor or 'Unknown' }}</td>
             <td>{{ d.packet_count }}</td>
-            <td>{{ "%.1f"|format(d.rssi_mean) if d.rssi_mean else 'N/A' }}</td>
+            <td>{{ "%.1f"|format(d.rssi_mean) if d.rssi_mean is defined and d.rssi_mean else 'N/A' }}</td>
             <td>
                 <a href="{{ url_for('device_detail', signature=d.signature) }}" class="btn">Детали</a>
             </td>

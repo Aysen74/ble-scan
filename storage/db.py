@@ -161,6 +161,13 @@ def list_devices(c):
     for d in devices:
         d["macs"] = macs_by_sig.get(d["signature"], [])
     return devices
+def get_macs_for_device(c, signature: str) -> list:
+    """Возвращает список MAC-адресов устройства по его сигнатуре."""
+    rows = c.execute(
+        "SELECT mac FROM device_macs WHERE signature=? ORDER BY first_seen",
+        (signature,)
+    ).fetchall()
+    return [r["mac"] for r in rows]
 # ---------- тревоги ----------
 
 def upsert_alert(c, d, now=None):
@@ -259,10 +266,3 @@ def purge_old(c, days=7):
     """Историю чистим, тревоги храним всегда."""
     c.execute("DELETE FROM observations WHERE ts < ?",
               (time.time() - days * 86400,))
-def get_macs_for_device(c, signature: str) -> list:
-    """Возвращает список MAC-адресов устройства по его сигнатуре."""
-    rows = c.execute(
-        "SELECT mac FROM device_macs WHERE signature=? ORDER BY first_seen",
-        (signature,)
-    ).fetchall()
-    return [r["mac"] for r in rows]

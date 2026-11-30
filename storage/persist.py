@@ -4,27 +4,48 @@ from __future__ import annotations
 
 from storage import db
 
-VENDORS = {"0X004C": "Apple", "0X0075": "Samsung", "0X0006": "Microsoft",
-           "0X0D23": "Gree", "0X07D0": "Tuya", "0X00E0": "Google"}
+
+VENDORS = {
+    "0x004C": "Apple",
+    "0x0075": "Samsung",
+    "0x0006": "Microsoft",
+    "0x0D23": "Gree",
+    "0x07D0": "Tuya",
+    "0x00E0": "Google",
+}
+
+
+def normalize_company_id(cid: str) -> str:
+    """Приводит company_id к формату 0x00XX."""
+    cid = str(cid).upper()
+    if cid.startswith("0X"):
+        cid = cid[2:]
+    return f"0x{cid.zfill(4)}"
 
 
 def vendor_of(snapshot: dict) -> str:
-    for cid in (snapshot or {}).get("manufacturer_data", {}):
-        s = str(cid).upper()
-        s = "0X" + s[2:].zfill(4) if s.startswith("0X") else s
-        if s in VENDORS:
-            return VENDORS[s]
+    """Определяет производителя по manufacturer_data."""
+    mfg = snapshot.get("manufacturer_data", {})
+    for cid in mfg:
+        cid_norm = normalize_company_id(cid)
+        if cid_norm in VENDORS:
+            return VENDORS[cid_norm]
     return "Unknown"
 
 
-def save_profiles(profiles):
+def save_profiles(profiles: list) -> int:
+    """Сохраняет список профилей в БД. Возвращает число записей."""
+    saved = 0
     with db.connect() as c:
         for p in profiles:
-            db.upsert_device(c, p, vendor_of(p.stable_snapshot))
+            db.upsert_device(c, p, vendor_of(p.stable_snapshot or {}))
             db.observe(c, p)
+            saved += 1
+    return saved
 
 
-def save_decisions(decisions):
+def save_decisions(decisions: list) -> int:
+    """Сохраняет решения движка в БД как тревоги."""
     saved = 0
     with db.connect() as c:
         for d in decisions:

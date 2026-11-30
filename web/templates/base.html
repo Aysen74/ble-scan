@@ -14,8 +14,21 @@
             <a href="{{ url_for('alerts') }}">Алерты</a>
             <a href="{{ url_for('analysis') }}">Анализ файла</a>
         </div>
+        <div class="scan-status">
+            {% if scan_state and scan_state.is_scanning %}
+                <span class="status-indicator scanning">🔴 Сканирование активно</span>
+                <form method="POST" action="{{ url_for('stop_scan') }}" style="display:inline">
+                    <button type="submit" class="btn btn-stop">⏹ Остановить</button>
+                </form>
+            {% else %}
+                <span class="status-indicator idle">⚪ Неактивно</span>
+                <form method="POST" action="{{ url_for('start_scan') }}" style="display:inline">
+                    <button type="submit" class="btn btn-start">▶ Начать сканирование</button>
+                </form>
+            {% endif %}
+        </div>
     </nav>
-    
+
     <div class="container">
         {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
@@ -24,7 +37,7 @@
                 {% endfor %}
             {% endif %}
         {% endwith %}
-        
+
         {% block content %}{% endblock %}
     </div>
 </body>
