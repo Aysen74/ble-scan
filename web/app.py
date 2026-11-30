@@ -35,23 +35,28 @@ def index():
     """Главная страница — список устройств."""
     with db.connect() as conn:
         devices = db.list_devices(conn)
+        # Обогащаем каждое устройство списком MAC-адресов
+        for d in devices:
+            d["macs"] = db.get_macs_for_device(conn, d["signature"])
     return render_template('devices.html', devices=devices)
 
 
 @app.route('/device/<signature>')
 def device_detail(signature):
-    """Детальная информация об устройстве."""
     with db.connect() as conn:
         device = conn.execute(
             "SELECT * FROM devices WHERE signature=?", (signature,)
         ).fetchone()
         history = db.history(conn, signature)
-    
+        macs = conn.execute(
+            "SELECT mac FROM device_macs WHERE signature=? ORDER BY last_seen DESC",
+            (signature,)).fetchall()
     if not device:
         flash('Устройство не найдено', 'error')
         return redirect(url_for('index'))
-    
-    return render_template('device.html', device=dict(device), history=history)
+    device = dict(device)
+    device["macs"] = [m["mac"] for m in macs]
+    return render_template('device.html', device=device, history=history)
 
 
 @app.route('/alerts')
@@ -116,6 +121,7 @@ def start_collection():
     """Запуск сбора эфира (заглушка — реальный сбор через main.py)."""
     flash('Сбор запускается через main.py --real', 'info')
     return redirect(url_for('index'))
+
 
 
 if __name__ == '__main__':

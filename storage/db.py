@@ -148,7 +148,19 @@ def observe(c, profile, reason=None):
               (profile.signature, ts, reason, rssi, profile.packet_count, macs))
     return True
 
-
+def list_devices(c):
+    devices = [dict(r) for r in c.execute(
+        "SELECT * FROM devices ORDER BY packet_count DESC")]
+    if not devices:
+        return devices
+    rows = c.execute(
+        "SELECT signature, mac FROM device_macs ORDER BY last_seen DESC").fetchall()
+    macs_by_sig = {}
+    for r in rows:
+        macs_by_sig.setdefault(r["signature"], []).append(r["mac"])
+    for d in devices:
+        d["macs"] = macs_by_sig.get(d["signature"], [])
+    return devices
 # ---------- тревоги ----------
 
 def upsert_alert(c, d, now=None):
@@ -247,3 +259,10 @@ def purge_old(c, days=7):
     """Историю чистим, тревоги храним всегда."""
     c.execute("DELETE FROM observations WHERE ts < ?",
               (time.time() - days * 86400,))
+def get_macs_for_device(c, signature: str) -> list:
+    """Возвращает список MAC-адресов устройства по его сигнатуре."""
+    rows = c.execute(
+        "SELECT mac FROM device_macs WHERE signature=? ORDER BY first_seen",
+        (signature,)
+    ).fetchall()
+    return [r["mac"] for r in rows]
