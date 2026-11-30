@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Журнал алертов</h1>
+
+<div class="filters">
+    <a href="{{ url_for('alerts') }}" class="btn {% if not current_status %}active{% endif %}">Все</a>
+    <a href="{{ url_for('alerts', status='new') }}" class="btn {% if current_status=='new' %}active{% endif %}">Новые</a>
+    <a href="{{ url_for('alerts', status='acknowledged') }}" class="btn {% if current_status=='acknowledged' %}active{% endif %}">Принятые</a>
+    <a href="{{ url_for('alerts', status='resolved') }}" class="btn {% if current_status=='resolved' %}active{% endif %}">Решённые</a>
+    <a href="{{ url_for('alerts', status='false_positive') }}" class="btn {% if current_status=='false_positive' %}active{% endif %}">Ложные</a>
+</div>
+
+{% if alerts %}
+{% for alert in alerts %}
+<div class="alert-card alert-{{ alert.level }}">
+    <div class="alert-header">
+        <h3>{{ alert.device }} — {{ alert.level|upper }}</h3>
+        <span class="alert-score">Балл: {{ alert.score }}</span>
+    </div>
+    <div class="alert-body">
+        <p><strong>Типы:</strong> {{ alert.types_key }}</p>
+        <p><strong>Статус:</strong> {{ alert.status }}</p>
+        <p><strong>Создан:</strong> {{ alert.created_at|timestamp }}</p>
+    </div>
+    <div class="alert-actions">
+        <form method="POST" action="{{ url_for('update_alert_status', alert_id=alert.id) }}" style="display:inline">
+            <select name="status" class="status-select">
+                <option value="new">Новый</option>
+                <option value="acknowledged">Принят</option>
+                <option value="resolved">Решён</option>
+                <option value="false_positive">Ложное срабатывание</option>
+            </select>
+            <button type="submit" class="btn btn-small">Обновить</button>
+        </form>
+    </div>
+</div>
+{% endfor %}
+{% else %}
+<p class="empty-state">Алертов нет</p>
+{% endif %}
+{% endblock %}

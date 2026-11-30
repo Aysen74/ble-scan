@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Анализ JSONL-файла</h1>
+
+<form method="POST" class="analysis-form">
+    <label for="file_path">Путь к файлу:</label>
+    <input type="text" id="file_path" name="file_path" 
+           value="data/raw/real_capture.jsonl" class="input-field">
+    <button type="submit" class="btn">Анализировать</button>
+</form>
+
+{% if results %}
+<div class="results">
+    <h2>Результаты анализа</h2>
+    <p><strong>Файл:</strong> {{ results.file }}</p>
+    <p><strong>Записей:</strong> {{ results.records }}</p>
+    <p><strong>Профилей:</strong> {{ results.profiles }}</p>
+    
+    {% if results.decisions %}
+    <h3>Обнаруженные аномалии</h3>
+    {% for d in results.decisions %}
+    <div class="decision-card decision-{{ d.level }}">
+        <h4>{{ d.device }} — {{ d.level|upper }}</h4>
+        <p>Балл: {{ d.score }}</p>
+        <ul>
+            {% for reason in d.reasons %}
+            <li>{{ reason.description }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endfor %}
+    {% else %}
+    <p class="success">Аномалий не обнаружено</p>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}

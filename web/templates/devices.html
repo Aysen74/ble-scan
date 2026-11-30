@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Обнаруженные устройства</h1>
+
+{% if devices %}
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>Имя</th>
+            <th>MAC</th>
+            <th>Производитель</th>
+            <th>Пакетов</th>
+            <th>RSSI (дБм)</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for d in devices %}
+        <tr>
+            <td>{{ d.name or 'Unknown' }}</td>
+            <td>{{ d.macs[0] if d.macs else 'N/A' }}
+            <td>{{ d.vendor }}</td>
+            <td>{{ d.packet_count }}</td>
+            <td>{{ "%.1f"|format(d.rssi_mean) if d.rssi_mean else 'N/A' }}</td>
+            <td>
+                <a href="{{ url_for('device_detail', signature=d.signature) }}" class="btn">Детали</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="empty-state">Устройства не обнаружены. Запустите сбор через <code>main.py --real</code></p>
+{% endif %}
+{% endblock %}

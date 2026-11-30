@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Устройство: {{ device.name or 'Unknown' }}</h1>
+
+<div class="device-info">
+    <div class="info-card">
+        <h3>Основная информация</h3>
+        <p><strong>MAC:</strong> {{ device.macs[0] if device.macs else 'N/A' }}</p>
+        <p><strong>Производитель:</strong> {{ device.vendor }}</p>
+        <p><strong>Пакетов:</strong> {{ device.packet_count }}</p>
+        <p><strong>Уникальных MAC:</strong> {{ device.unique_macs }}</p>
+    </div>
+    
+    <div class="info-card">
+        <h3>RSSI статистика</h3>
+        <p><strong>Среднее:</strong> {{ "%.1f"|format(device.rssi_mean) if device.rssi_mean else 'N/A' }} дБм</p>
+        <p><strong>Минимум:</strong> {{ "%.1f"|format(device.rssi_min) if device.rssi_min else 'N/A' }} дБм</p>
+        <p><strong>Максимум:</strong> {{ "%.1f"|format(device.rssi_max) if device.rssi_max else 'N/A' }} дБм</p>
+    </div>
+    
+    <div class="info-card">
+        <h3>Временные метки</h3>
+        <p><strong>Первый пакет:</strong> {{ device.first_seen|timestamp }}</p>
+        <p><strong>Последний пакет:</strong> {{ device.last_seen|timestamp }}</p>
+    </div>
+</div>
+
+<h2>История наблюдений</h2>
+{% if history %}
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>Время</th>
+            <th>Причина</th>
+            <th>RSSI</th>
+            <th>Пакетов</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for h in history %}
+        <tr>
+            <td>{{ h.ts|timestamp }}</td>
+            <td>{{ h.reason }}</td>
+            <td>{{ "%.1f"|format(h.rssi) if h.rssi else 'N/A' }}</td>
+            <td>{{ h.packet_count }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="empty-state">История пуста</p>
+{% endif %}
+
+<a href="{{ url_for('index') }}" class="btn btn-secondary">Назад к списку</a>
+{% endblock %}
