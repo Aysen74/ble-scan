@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>История сканирований</h1>
+
+{% if sessions %}
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Начало</th>
+            <th>Окончание</th>
+            <th>Длительность</th>
+            <th>Пакетов</th>
+            <th>Файл</th>
+            <th>Размер</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for s in sessions %}
+        <tr>
+            <td>{{ s.id }}</td>
+            <td>{{ s.started_at|timestamp }}</td>
+            <td>{{ s.ended_at|timestamp if s.ended_at else '—' }}</td>
+            <td>
+                {% if s.ended_at and s.started_at %}
+                    {{ "%.0f"|format(s.ended_at - s.started_at) }} сек
+                {% else %}
+                    —
+                {% endif %}
+            </td>
+            <td>{{ s.packet_count }}</td>
+            <td>
+                <code>{{ s.file_name }}</code>
+                {% if not s.file_exists %}
+                    <span style="color:#dc3545;"> (файл потерян)</span>
+                {% endif %}
+            </td>
+            <td>{{ "%.1f"|format(s.file_size_kb) }} KB</td>
+            <td>
+                {% if s.file_exists %}
+                <a href="{{ url_for('download_scan', session_id=s.id) }}" class="btn btn-download">📥 Скачать</a>
+                {% endif %}
+                <form method="POST" action="{{ url_for('delete_scan', session_id=s.id) }}"
+                      style="display: inline;"
+                      onsubmit="return confirm('Удалить сканирование и его файл?');">
+                    <button type="submit" class="btn btn-danger">🗑 Удалить</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="empty-state">История сканирований пуста. Нажмите "Начать сканирование" для создания записей.</p>
+{% endif %}
+{% endblock %}

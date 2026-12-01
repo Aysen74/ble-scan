@@ -229,3 +229,96 @@ code {
     border-radius: 3px;
     font-family: 'Courier New', monospace;
 }
+.scan-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.status-indicator {
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.status-indicator.scanning {
+    background: #dc3545;
+    color: white;
+    animation: pulse 2s infinite;
+}
+
+.status-indicator.idle {
+    background: #6c757d;
+    color: white;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.btn-start {
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-start:hover {
+    background: #218838;
+}
+
+.btn-stop {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-stop:hover {
+    background: #c82333;
+}
+
+.scan-info {
+    background: #1f538d;
+    padding: 15px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.scan-info p {
+    margin: 5px 0;
+}
+
+.btn-download {
+    background: #17a2b8;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-download:hover { background: #138496; }
+
+.btn-danger {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.btn-danger:hover { background: #c82333; }

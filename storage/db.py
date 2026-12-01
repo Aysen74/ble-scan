@@ -21,8 +21,10 @@ CREATE TABLE IF NOT EXISTS devices(
   first_seen REAL, last_seen REAL,
   packet_count INTEGER, duplicate_count INTEGER, unique_macs INTEGER,
   rssi_mean REAL, rssi_min REAL, rssi_max REAL, interval_mean REAL,
-  baseline_frozen INTEGER, address_types TEXT
+  baseline_frozen INTEGER, address_types TEXT,
+  snapshot_json TEXT
 );
+
 
 CREATE TABLE IF NOT EXISTS device_macs(
   signature TEXT, mac TEXT,
@@ -61,6 +63,15 @@ CREATE TABLE IF NOT EXISTS captures(
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   path TEXT, started_at REAL, ended_at REAL, records INTEGER, note TEXT
 );
+CREATE TABLE IF NOT EXISTS scan_sessions(
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  file_path TEXT,
+  file_name TEXT,
+  packet_count INTEGER DEFAULT 0,
+  note TEXT,
+  started_at REAL,
+  ended_at REAL
+);
 """
 
 
@@ -90,12 +101,22 @@ def upsert_device(c, profile, vendor="Unknown"):
     r = profile.rssi_stats() or {}
     iv = profile.interval_stats() or {}
     name = (profile.stable_snapshot or {}).get("local_name")
+    
+    # Сохраняем полную информацию о профиле в JSON
+    snapshot = {
+        "local_name": name,
+        "manufacturer_data": profile.stable_snapshot.get("manufacturer_data", {}),
+        "service_uuids": profile.stable_snapshot.get("service_uuids", []),
+        "tx_power_dbm": profile.stable_snapshot.get("tx_power_dbm"),
+    }
+    snapshot_json = json.dumps(snapshot, ensure_ascii=False)
+    
     c.execute("""
         INSERT INTO devices(signature,name,vendor,first_seen,last_seen,
             packet_count,duplicate_count,unique_macs,
             rssi_mean,rssi_min,rssi_max,interval_mean,
-            baseline_frozen,address_types)
-        VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+            baseline_frozen,address_types,snapshot_json)
+        VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
         ON CONFLICT(signature) DO UPDATE SET
             name=excluded.name, vendor=excluded.vendor,
             last_seen=excluded.last_seen,
@@ -105,12 +126,14 @@ def upsert_device(c, profile, vendor="Unknown"):
             rssi_mean=excluded.rssi_mean, rssi_min=excluded.rssi_min,
             rssi_max=excluded.rssi_max, interval_mean=excluded.interval_mean,
             baseline_frozen=excluded.baseline_frozen,
-            address_types=excluded.address_types
+            address_types=excluded.address_types,
+            snapshot_json=excluded.snapshot_json
     """, (profile.signature, name, vendor, profile.first_seen, profile.last_seen,
           profile.packet_count, profile.duplicate_count, len(profile.mac_history),
           r.get("mean"), r.get("min"), r.get("max"), iv.get("mean"),
           int(profile.baseline_frozen),
-          json.dumps(sorted(profile.address_types))))
+          json.dumps(sorted(profile.address_types)),
+          snapshot_json))
 
     for m in profile.mac_history:
         c.execute("""
@@ -119,7 +142,6 @@ def upsert_device(c, profile, vendor="Unknown"):
             ON CONFLICT(signature,mac) DO UPDATE SET
                 last_seen=excluded.last_seen, count=excluded.count
         """, (profile.signature, m["mac"], m["first_seen"], m["last_seen"], m["count"]))
-
 
 def observe(c, profile, reason=None):
     """Пишет наблюдение только при значимом событии (иначе БД распухнет)."""
@@ -266,3 +288,63 @@ def purge_old(c, days=7):
     """Историю чистим, тревоги храним всегда."""
     c.execute("DELETE FROM observations WHERE ts < ?",
               (time.time() - days * 86400,))
+
+def cleanup_old_scans(c, days=30):
+    """Удаляет записи о сканированиях старше указанного количества дней."""
+    cutoff = time.time() - days * 86400
+    old_sessions = c.execute(
+        "SELECT id, file_path FROM scan_sessions WHERE started_at < ?",
+        (cutoff,)
+    ).fetchall()
+    
+    for session in old_sessions:
+        file_path = Path(session['file_path'])
+        if file_path.exists():
+            file_path.unlink()
+        c.execute("DELETE FROM scan_sessions WHERE id=?", (session['id'],))
+    
+    return len(old_sessions)
+# ---------- история сканирований ----------
+
+def create_scan_session(c, file_path: str, file_name: str, packet_count: int = 0, note: str = "") -> int:
+    """Создаёт запись о сканировании. Возвращает id."""
+    cur = c.execute(
+        "INSERT INTO scan_sessions(file_path, file_name, packet_count, note, started_at) "
+        "VALUES(?,?,?,?,?)",
+        (file_path, file_name, packet_count, note, time.time())
+    )
+    return cur.lastrowid
+
+
+def update_scan_session(c, session_id: int, ended_at: float = None, packet_count: int = None):
+    """Обновляет запись о сканировании."""
+    updates = []
+    params = []
+    if ended_at is not None:
+        updates.append("ended_at=?")
+        params.append(ended_at)
+    if packet_count is not None:
+        updates.append("packet_count=?")
+        params.append(packet_count)
+    if updates:
+        params.append(session_id)
+        c.execute(f"UPDATE scan_sessions SET {','.join(updates)} WHERE id=?", params)
+
+
+def list_scan_sessions(c, limit=50):
+    """Возвращает список сканирований."""
+    return [dict(r) for r in c.execute(
+        "SELECT * FROM scan_sessions ORDER BY started_at DESC LIMIT ?",
+        (limit,)
+    )]
+
+
+def get_scan_session(c, session_id: int):
+    """Возвращает одно сканирование по id."""
+    r = c.execute("SELECT * FROM scan_sessions WHERE id=?", (session_id,)).fetchone()
+    return dict(r) if r else None
+
+
+def delete_scan_session(c, session_id: int):
+    """Удаляет запись о сканировании."""
+    c.execute("DELETE FROM scan_sessions WHERE id=?", (session_id,))

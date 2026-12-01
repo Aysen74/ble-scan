@@ -3,6 +3,36 @@
 {% block content %}
 <h1>Обнаруженные устройства</h1>
 
+<!-- Блок управления сканированием -->
+<div class="scan-control" style="margin-bottom: 20px; padding: 15px; background: #2d2d2d; border-radius: 4px; display: flex; justify-content: space-between; align-items: center;">
+    <div>
+        {% if scan_state and scan_state.is_scanning %}
+            <span style="color: #dc3545; font-weight: bold;">🔴 Сканирование активно</span>
+            <span style="margin-left: 15px;">
+                Пакетов: {{ scan_state.packets }} |
+                Время: {{ scan_state.start_time|timestamp }}
+            </span>
+        {% else %}
+            <span style="color: #888;">⚪ Неактивно</span>
+        {% endif %}
+    </div>
+    <div style="display: flex; gap: 10px;">
+        <!-- Кнопка скачивания (показывается всегда, если есть файл) -->
+        <a href="{{ url_for('download_capture') }}" class="btn btn-download" title="Скачать сырые данные">📥 Скачать данные</a>
+        
+        <!-- Кнопки управления сканированием -->
+        {% if scan_state and scan_state.is_scanning %}
+            <form method="POST" action="{{ url_for('stop_scan') }}" style="display: inline;">
+                <button type="submit" class="btn btn-stop">⏹ Остановить</button>
+            </form>
+        {% else %}
+            <form method="POST" action="{{ url_for('start_scan') }}" style="display: inline;">
+                <button type="submit" class="btn btn-start">▶ Начать сканирование</button>
+            </form>
+        {% endif %}
+    </div>
+</div>
+
 {% if devices %}
 <table class="data-table">
     <thead>
@@ -19,10 +49,10 @@
         {% for d in devices %}
         <tr>
             <td>{{ d.name or 'Unknown' }}</td>
-            <td>{{ d.macs[0] if d.macs is defined and d.macs else 'N/A' }}</td>
-            <td>{{ d.vendor or 'Unknown' }}</td>
+            <td>{{ d.mac }}</td>
+            <td>{{ d.vendor }}</td>
             <td>{{ d.packet_count }}</td>
-            <td>{{ "%.1f"|format(d.rssi_mean) if d.rssi_mean is defined and d.rssi_mean else 'N/A' }}</td>
+            <td>{{ "%.1f"|format(d.rssi_mean) if d.rssi_mean else 'N/A' }}</td>
             <td>
                 <a href="{{ url_for('device_detail', signature=d.signature) }}" class="btn">Детали</a>
             </td>
@@ -31,6 +61,6 @@
     </tbody>
 </table>
 {% else %}
-<p class="empty-state">Устройства не обнаружены. Запустите сбор через <code>main.py --real</code></p>
+<p class="empty-state">Устройства не обнаружены. Нажмите "Начать сканирование" для поиска BLE-устройств.</p>
 {% endif %}
 {% endblock %}

@@ -8,7 +8,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-from flask import Flask, render_template, request, redirect, url_for, flash
+from flask import Flask, render_template, request, redirect, url_for, flash, send_file
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
@@ -54,16 +54,28 @@ def timestamp_filter(value):
 # ------------------------------------------------------------------
 def _scan_worker():
     """Цикл сбора BLE-пакетов в фоновом потоке."""
-    output_path = ROOT / "data" / "raw" / "web_capture.jsonl"
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-
-    # Очищаем файл перед новым сбором
-    if output_path.exists():
-        output_path.unlink()
-
+    # Генерируем уникальное имя файла с timestamp
+    timestamp = int(time.time())
+    scan_dir = ROOT / "data" / "raw" / "scans"
+    scan_dir.mkdir(parents=True, exist_ok=True)
+    
+    output_path = scan_dir / f"scan_{timestamp}.jsonl"
+    
     profiler = DeviceProfiler(window=256)
     scan_state["profiler"] = profiler
     scan_state["packets"] = 0
+    scan_state["output_path"] = output_path
+
+    # Создаём запись о сканировании в БД
+    with db.connect() as c:
+        session_id = db.create_scan_session(
+            c,
+            file_path=str(output_path),
+            file_name=f"scan_{timestamp}.jsonl",
+            packet_count=0,
+            note="Автоматическое сканирование"
+        )
+    scan_state["session_id"] = session_id
 
     def collector_callback(device, adv):
         if not scan_state["is_scanning"]:
@@ -74,6 +86,8 @@ def _scan_worker():
             "rssi_dbm": adv.rssi,
             "decoded": {
                 "local_name": adv.local_name,
+                "tx_power_dbm": adv.tx_power,
+                "service_uuids": list(adv.service_uuids),
                 "manufacturer_data": {
                     hex(k): v.hex() for k, v in adv.manufacturer_data.items()
                 },
@@ -105,57 +119,49 @@ def _scan_worker():
         # Финальное сохранение после остановки
         merge_profiles_by_mac(profiler)
         profiles = list(profiler.profiles.values())
+        
+        # Очищаем старые данные перед записью новых
+        with db.connect() as c:
+            c.execute("DELETE FROM observations")
+            c.execute("DELETE FROM device_macs")
+            c.execute("DELETE FROM devices")
+        
         persist.save_profiles(profiles)
         decisions = evaluate(profiles)
         persist.save_decisions(decisions)
 
+        # Обновляем запись о сканировании
+        with db.connect() as c:
+            db.update_scan_session(c, scan_state["session_id"], 
+                                   ended_at=time.time(), 
+                                   packet_count=scan_state["packets"])
+
     loop = asyncio.new_event_loop()
     asyncio.set_event_loop(loop)
     loop.run_until_complete(scan())
-
-
 # ------------------------------------------------------------------
 # Роуты
 # ------------------------------------------------------------------
 @app.route('/')
 def index():
-    """Главная страница — список устройств."""
-    capture_path = ROOT / "data" / "raw" / "web_capture.jsonl"
-    if not capture_path.exists():
-        return render_template('devices.html', devices=[], scan_state=scan_state)
-
-    # Строим профили
-    profiler = DeviceProfiler(window=256)
-    with open(capture_path, 'r', encoding='utf-8') as f:
-        for line in f:
-            if line.strip():
-                record = json.loads(line)
-                try:
-                    profiler.process_record(record)
-                except ValueError:
-                    continue
-
-    # Объединяем по MAC
-    merge_profiles_by_mac(profiler)
-
-    # Формируем список для шаблона
-    devices = []
-    for profile in sorted(profiler.profiles.values(), key=lambda p: p.packet_count, reverse=True):
-        snap = profile.stable_snapshot or {}
-        rssi_stats = profile.rssi_stats()
-        mac = profile.mac_history[0]["mac"] if profile.mac_history else "N/A"
-        vendor = get_vendor_name(snap)
-
-        devices.append({
-            "signature": profile.signature,
-            "name": snap.get("local_name") or vendor,
-            "mac": mac,
-            "vendor": vendor,
-            "packet_count": profile.packet_count,
-            "rssi_mean": rssi_stats.get("mean", 0) if rssi_stats else 0,
+    """Главная страница — список устройств из БД."""
+    with db.connect() as conn:
+        devices = db.list_devices(conn)
+        for d in devices:
+            d["macs"] = db.get_macs_for_device(conn, d["signature"])
+    
+    device_list = []
+    for d in devices:
+        device_list.append({
+            "signature": d["signature"],
+            "name": d["name"] or "Unknown",
+            "mac": d["macs"][0] if d["macs"] else "N/A",
+            "vendor": d["vendor"] or "Unknown",
+            "packet_count": d["packet_count"],
+            "rssi_mean": d["rssi_mean"] or 0,
         })
-
-    return render_template('devices.html', devices=devices, scan_state=scan_state)
+    
+    return render_template('devices.html', devices=device_list, scan_state=scan_state)
 
 
 @app.route('/start_scan', methods=['POST'])
@@ -189,7 +195,20 @@ def stop_scan():
     flash('Сканирование остановлено', 'success')
     return redirect(url_for('index'))
 
-
+@app.route('/download_capture')
+def download_capture():
+    """Скачивание файла с сырыми данными сканирования."""
+    capture_path = ROOT / "data" / "raw" / "web_capture.jsonl"
+    if not capture_path.exists():
+        flash('Файл сканирования не найден. Запустите сканирование.', 'warning')
+        return redirect(url_for('index'))
+    
+    return send_file(
+        capture_path,
+        as_attachment=True,
+        download_name='ble_capture.jsonl',
+        mimetype='application/json'
+    )
 @app.route('/device/<signature>')
 def device_detail(signature):
     """Детальная информация об устройстве."""
@@ -206,9 +225,23 @@ def device_detail(signature):
 
     device = dict(device)
     device["macs"] = macs
+    
+    # Парсим snapshot_json
+    if device.get("snapshot_json"):
+        device["snapshot"] = json.loads(device["snapshot_json"])
+    else:
+        device["snapshot"] = {}
+
     return render_template('device.html', device=device, history=history)
 
-
+@app.route('/cleanup_scans', methods=['POST'])
+def cleanup_scans():
+    """Очистка старых сканирований."""
+    days = int(request.form.get('days', 30))
+    with db.connect() as conn:
+        deleted = db.cleanup_old_scans(conn, days)
+    flash(f'Удалено {deleted} старых сканирований', 'success')
+    return redirect(url_for('scan_history'))
 @app.route('/alerts')
 def alerts():
     """Журнал алертов."""
@@ -265,7 +298,68 @@ def analysis():
 
     return render_template('analysis.html', results=results)
 
+@app.route('/scan_history')
+def scan_history():
+    """История сканирований."""
+    with db.connect() as conn:
+        sessions = db.list_scan_sessions(conn, limit=100)
+        # Проверяем, существуют ли файлы на диске
+        for s in sessions:
+            file_path = Path(s['file_path'])
+            s['file_exists'] = file_path.exists()
+            if s['file_exists']:
+                s['file_size_kb'] = file_path.stat().st_size / 1024
+            else:
+                s['file_size_kb'] = 0
+    return render_template('scan_history.html', sessions=sessions)
 
+
+@app.route('/download_scan/<int:session_id>')
+def download_scan(session_id):
+    """Скачивание файла сканирования по id."""
+    with db.connect() as conn:
+        session = db.get_scan_session(conn, session_id)
+
+    if not session:
+        flash('Сканирование не найдено', 'error')
+        return redirect(url_for('scan_history'))
+
+    file_path = Path(session['file_path'])
+    if not file_path.exists():
+        flash('Файл сканирования не найден на диске', 'error')
+        return redirect(url_for('scan_history'))
+
+    return send_file(
+        file_path,
+        as_attachment=True,
+        download_name=session['file_name'],
+        mimetype='application/json'
+    )
+
+
+@app.route('/delete_scan/<int:session_id>', methods=['POST'])
+def delete_scan(session_id):
+    """Удаление сканирования (запись + файл)."""
+    with db.connect() as conn:
+        session = db.get_scan_session(conn, session_id)
+        if not session:
+            flash('Сканирование не найдено', 'error')
+            return redirect(url_for('scan_history'))
+
+        # Удаляем файл с диска
+        file_path = Path(session['file_path'])
+        if file_path.exists():
+            try:
+                file_path.unlink()
+            except OSError as e:
+                flash(f'Не удалось удалить файл: {e}', 'error')
+                return redirect(url_for('scan_history'))
+
+        # Удаляем запись из БД
+        db.delete_scan_session(conn, session_id)
+
+    flash('Сканирование удалено', 'success')
+    return redirect(url_for('scan_history'))
 # ------------------------------------------------------------------
 # Вспомогательные функции (vendor detection)
 # ------------------------------------------------------------------

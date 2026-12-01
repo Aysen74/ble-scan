@@ -13,6 +13,7 @@
             <a href="{{ url_for('index') }}">Устройства</a>
             <a href="{{ url_for('alerts') }}">Алерты</a>
             <a href="{{ url_for('analysis') }}">Анализ файла</a>
+            <a href="{{ url_for('scan_history') }}">История сканирований</a>
         </div>
         <div class="scan-status">
             {% if scan_state and scan_state.is_scanning %}

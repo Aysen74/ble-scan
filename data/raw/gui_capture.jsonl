@@ -1,0 +1,206 @@
+{"timestamp_unix": 1796106629.3208716, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -88, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106631.8689644, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -88, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106634.3554502, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -88, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106634.529665, "address": "EC:C1:FA:7A:9E:37", "rssi_dbm": -64, "decoded": {"local_name": null, "manufacturer_data": {"0x4c": "12020001"}}}
+{"timestamp_unix": 1796106634.7535586, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -82, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106636.292415, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -92, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106636.5328867, "address": "EC:C1:FA:7A:9E:37", "rssi_dbm": -66, "decoded": {"local_name": null, "manufacturer_data": {"0x4c": "12020001"}}}
+{"timestamp_unix": 1796106638.303708, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -82, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106638.5401332, "address": "EC:C1:FA:7A:9E:37", "rssi_dbm": -68, "decoded": {"local_name": null, "manufacturer_data": {"0x4c": "12020001"}}}
+{"timestamp_unix": 1796106639.3742716, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -82, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106639.8461215, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -90, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106640.541719, "address": "EC:C1:FA:7A:9E:37", "rssi_dbm": -66, "decoded": {"local_name": null, "manufacturer_data": {"0x4c": "12020001"}}}
+{"timestamp_unix": 1796106641.8399792, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -82, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106643.9207878, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -84, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106645.3936598, "address": "E3:39:F5:19:AF:5D", "rssi_dbm": -80, "decoded": {"local_name": null, "manufacturer_data": {}}}
+{"timestamp_unix": 1796106646.3311281, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -84, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106646.8035634, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -82, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106647.403031, "address": "E3:39:F5:19:AF:5D", "rssi_dbm": -82, "decoded": {"local_name": null, "manufacturer_data": {}}}
+{"timestamp_unix": 1796106648.8168044, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -82, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106649.2866669, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -80, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106651.839413, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -80, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106652.2347858, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -84, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106653.7832072, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -82, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106654.2484884, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -80, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106654.7185342, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -84, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106655.7890139, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -84, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106656.251311, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -82, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106657.328802, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -82, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106657.7936616, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -80, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106659.332918, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -84, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106661.8745015, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106663.3478029, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -82, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106663.8118343, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -80, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106664.8741581, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -80, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106667.897132, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -84, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106668.3008993, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106669.7162163, "address": "C0:39:37:AA:32:00", "rssi_dbm": -92, "decoded": {"local_name": null, "manufacturer_data": {"0xd23": "000001c03937aa3200000000000000"}}}
+{"timestamp_unix": 1796106670.3208942, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106670.7871087, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106671.2508447, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -84, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106672.8016005, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -88, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106674.3357265, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -84, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106674.7991507, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -82, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106677.4659176, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -88, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106677.8652294, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -84, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106678.3369575, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -82, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106680.4209044, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -84, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106680.819677, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -82, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106682.3656187, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106682.8303354, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106683.5479863, "address": "E3:39:F5:19:AF:5D", "rssi_dbm": -78, "decoded": {"local_name": null, "manufacturer_data": {}}}
+{"timestamp_unix": 1796106684.3716545, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -82, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106685.5530977, "address": "E3:39:F5:19:AF:5D", "rssi_dbm": -78, "decoded": {"local_name": null, "manufacturer_data": {}}}
+{"timestamp_unix": 1796106685.8982184, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106686.975696, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -88, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106687.439967, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -84, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106687.563898, "address": "E3:39:F5:19:AF:5D", "rssi_dbm": -78, "decoded": {"local_name": null, "manufacturer_data": {}}}
+{"timestamp_unix": 1796106691.046593, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106691.4509, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -82, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106691.581824, "address": "E3:39:F5:19:AF:5D", "rssi_dbm": -78, "decoded": {"local_name": null, "manufacturer_data": {}}}
+{"timestamp_unix": 1796106693.6532154, "address": "E3:39:F5:19:AF:5D", "rssi_dbm": -80, "decoded": {"local_name": null, "manufacturer_data": {}}}
+{"timestamp_unix": 1796106694.4065907, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -88, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106695.6004577, "address": "E3:39:F5:19:AF:5D", "rssi_dbm": -80, "decoded": {"local_name": null, "manufacturer_data": {}}}
+{"timestamp_unix": 1796106696.4196792, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -82, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106697.9534242, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -88, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106698.4177103, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -84, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106699.9575245, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -82, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106700.557744, "address": "EC:C1:FA:7A:9E:37", "rssi_dbm": -127, "decoded": {"local_name": null, "manufacturer_data": {"0x4c": "12020001"}}}
+{"timestamp_unix": 1796106701.0286114, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -84, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106701.4908724, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106702.5557654, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106702.6846938, "address": "EC:C1:FA:7A:9E:37", "rssi_dbm": -66, "decoded": {"local_name": null, "manufacturer_data": {"0x4c": "12020001"}}}
+{"timestamp_unix": 1796106703.6265602, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -88, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106704.0938613, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106704.5694108, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -84, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106704.6843662, "address": "EC:C1:FA:7A:9E:37", "rssi_dbm": -62, "decoded": {"local_name": null, "manufacturer_data": {"0x4c": "12020001"}}}
+{"timestamp_unix": 1796106706.5745547, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106706.6884875, "address": "EC:C1:FA:7A:9E:37", "rssi_dbm": -64, "decoded": {"local_name": null, "manufacturer_data": {"0x4c": "12020001"}}}
+{"timestamp_unix": 1796106707.041541, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -84, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106708.6951792, "address": "EC:C1:FA:7A:9E:37", "rssi_dbm": -64, "decoded": {"local_name": null, "manufacturer_data": {"0x4c": "12020001"}}}
+{"timestamp_unix": 1796106709.6480772, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106710.111362, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -84, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106710.7037268, "address": "EC:C1:FA:7A:9E:37", "rssi_dbm": -62, "decoded": {"local_name": null, "manufacturer_data": {"0x4c": "12020001"}}}
+{"timestamp_unix": 1796106711.6602635, "address": "C0:39:37:AA:32:00", "rssi_dbm": -94, "decoded": {"local_name": null, "manufacturer_data": {"0xd23": "000001c03937aa3200000000000000"}}}
+{"timestamp_unix": 1796106712.1327949, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106712.6011047, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -84, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106713.0677142, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -82, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106714.144206, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -82, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106714.6027756, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106715.3770049, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -82, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106716.2989883, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -84, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106716.4514763, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -84, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106716.690339, "address": "76:ED:4D:63:3E:74", "rssi_dbm": -92, "decoded": {"local_name": null, "manufacturer_data": {"0x4c": "10052b1c22c18b"}}}
+{"timestamp_unix": 1796106716.692339, "address": "76:ED:4D:63:3E:74", "rssi_dbm": -92, "decoded": {"local_name": null, "manufacturer_data": {"0x4c": "10052b1c22c18b"}}}
+{"timestamp_unix": 1796106716.7203224, "address": "EC:C1:FA:7A:9E:37", "rssi_dbm": -66, "decoded": {"local_name": null, "manufacturer_data": {"0x4c": "12020001"}}}
+{"timestamp_unix": 1796106716.9037933, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106717.0607035, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106717.2176352, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106717.2465997, "address": "76:ED:4D:63:3E:74", "rssi_dbm": -92, "decoded": {"local_name": null, "manufacturer_data": {"0x4c": "10052b1c22c18b"}}}
+{"timestamp_unix": 1796106717.7908278, "address": "76:ED:4D:63:3E:74", "rssi_dbm": -92, "decoded": {"local_name": null, "manufacturer_data": {"0x4c": "10052b1c22c18b"}}}
+{"timestamp_unix": 1796106718.136633, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -82, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106718.289544, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -82, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106718.7098625, "address": "E3:39:F5:19:AF:5D", "rssi_dbm": -80, "decoded": {"local_name": null, "manufacturer_data": {}}}
+{"timestamp_unix": 1796106719.0576837, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -84, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106719.209572, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -84, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106719.368032, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -82, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106719.526533, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -84, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106719.6844423, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -84, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106719.8393557, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -84, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106719.9948614, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -84, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106720.1547444, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -84, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106720.3136566, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -84, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106720.7299662, "address": "EC:C1:FA:7A:9E:37", "rssi_dbm": -64, "decoded": {"local_name": null, "manufacturer_data": {"0x4c": "12020001"}}}
+{"timestamp_unix": 1796106720.939467, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -84, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106721.393779, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106721.548691, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106722.4709096, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -80, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106722.6258209, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -82, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106722.730763, "address": "EC:C1:FA:7A:9E:37", "rssi_dbm": -62, "decoded": {"local_name": null, "manufacturer_data": {"0x4c": "12020001"}}}
+{"timestamp_unix": 1796106722.774736, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -82, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106722.9352198, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -82, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106723.7013907, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -84, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106723.7243795, "address": "E3:39:F5:19:AF:5D", "rssi_dbm": -78, "decoded": {"local_name": null, "manufacturer_data": {}}}
+{"timestamp_unix": 1796106723.8533027, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -84, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106724.7807868, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106724.961291, "address": "F9:CB:48:AD:54:20", "rssi_dbm": -94, "decoded": {"local_name": null, "manufacturer_data": {"0x4c": "12020001"}}}
+{"timestamp_unix": 1796106725.089218, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106725.4085925, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106725.5605054, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106726.3265748, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -82, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106726.479047, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -82, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106726.7378757, "address": "EC:C1:FA:7A:9E:37", "rssi_dbm": -64, "decoded": {"local_name": null, "manufacturer_data": {"0x4c": "12020001"}}}
+{"timestamp_unix": 1796106726.741875, "address": "E3:39:F5:19:AF:5D", "rssi_dbm": -78, "decoded": {"local_name": null, "manufacturer_data": {}}}
+{"timestamp_unix": 1796106728.173117, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106730.2586145, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -82, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106730.6557803, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -88, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106730.7717135, "address": "E3:39:F5:19:AF:5D", "rssi_dbm": -80, "decoded": {"local_name": null, "manufacturer_data": {}}}
+{"timestamp_unix": 1796106731.7301972, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106732.1906352, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -84, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106732.7752988, "address": "E3:39:F5:19:AF:5D", "rssi_dbm": -80, "decoded": {"local_name": null, "manufacturer_data": {}}}
+{"timestamp_unix": 1796106734.2014806, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106734.7867663, "address": "E3:39:F5:19:AF:5D", "rssi_dbm": -78, "decoded": {"local_name": null, "manufacturer_data": {}}}
+{"timestamp_unix": 1796106735.2730215, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106735.7367592, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -84, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106736.2031312, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -82, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106736.797333, "address": "E3:39:F5:19:AF:5D", "rssi_dbm": -80, "decoded": {"local_name": null, "manufacturer_data": {}}}
+{"timestamp_unix": 1796106737.7512057, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106738.212459, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -84, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106738.8036585, "address": "E3:39:F5:19:AF:5D", "rssi_dbm": -78, "decoded": {"local_name": null, "manufacturer_data": {}}}
+{"timestamp_unix": 1796106739.284472, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -84, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106739.7547667, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -82, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106740.225048, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106741.1686618, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -80, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106742.7147667, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106743.6471727, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -82, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106745.1908188, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -88, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106745.652157, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -84, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106747.2005615, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -82, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106747.66016, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106748.7287323, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106748.842667, "address": "E3:39:F5:19:AF:5D", "rssi_dbm": -80, "decoded": {"local_name": null, "manufacturer_data": {}}}
+{"timestamp_unix": 1796106749.8006139, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -88, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106750.270961, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -84, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106750.737168, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -82, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106750.859699, "address": "E3:39:F5:19:AF:5D", "rssi_dbm": -80, "decoded": {"local_name": null, "manufacturer_data": {}}}
+{"timestamp_unix": 1796106752.8694239, "address": "E3:39:F5:19:AF:5D", "rssi_dbm": -80, "decoded": {"local_name": null, "manufacturer_data": {}}}
+{"timestamp_unix": 1796106754.7548313, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106754.8773, "address": "E3:39:F5:19:AF:5D", "rssi_dbm": -78, "decoded": {"local_name": null, "manufacturer_data": {}}}
+{"timestamp_unix": 1796106756.0592697, "address": "C0:39:37:AA:32:00", "rssi_dbm": -92, "decoded": {"local_name": null, "manufacturer_data": {"0xd23": "000001c03937aa3200000000000000"}}}
+{"timestamp_unix": 1796106756.7584398, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -82, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106757.8276007, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -82, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106758.2929628, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106759.828234, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106760.903831, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106761.374613, "address": "C0:39:37:AA:32:00", "rssi_dbm": -90, "decoded": {"local_name": null, "manufacturer_data": {"0xd23": "000001c03937aa3200000000000000"}}}
+{"timestamp_unix": 1796106764.3811002, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106765.270571, "address": "C0:39:37:AA:32:00", "rssi_dbm": -90, "decoded": {"local_name": null, "manufacturer_data": {"0xd23": "000001c03937aa3200000000000000"}}}
+{"timestamp_unix": 1796106765.8561614, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106766.3239207, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -80, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106767.8724859, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -88, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106768.3383124, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -84, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106768.804613, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -82, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106769.7564511, "address": "C0:39:37:AA:32:00", "rssi_dbm": -94, "decoded": {"local_name": null, "manufacturer_data": {"0xd23": "000001c03937aa3200000000000000"}}}
+{"timestamp_unix": 1796106770.3462243, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -88, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106770.5887117, "address": "C0:39:37:AA:32:00", "rssi_dbm": -92, "decoded": {"local_name": null, "manufacturer_data": {"0xd23": "000001c03937aa3200000000000000"}}}
+{"timestamp_unix": 1796106770.812581, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106773.3597777, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106773.7621834, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -80, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106775.3121498, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106776.2518635, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -82, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106777.7871377, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -88, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106777.803467, "address": "76:ED:4D:63:3E:74", "rssi_dbm": -127, "decoded": {"local_name": null, "manufacturer_data": {"0x4c": "10052b1c22c18b"}}}
+{"timestamp_unix": 1796106779.3243878, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106779.7991638, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -82, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106784.8212907, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -80, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106784.973154, "address": "F9:CB:48:AD:54:20", "rssi_dbm": -127, "decoded": {"local_name": null, "manufacturer_data": {"0x4c": "12020001"}}}
+{"timestamp_unix": 1796106785.0690367, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -84, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106786.0093489, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106786.73898, "address": "EC:C1:FA:7A:9E:37", "rssi_dbm": -127, "decoded": {"local_name": null, "manufacturer_data": {"0x4c": "12020001"}}}
+{"timestamp_unix": 1796106787.0818563, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -88, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106787.546858, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -84, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106789.09482, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -82, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106789.5529304, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -86, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106791.0962381, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -84, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106791.5678308, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -80, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
+{"timestamp_unix": 1796106794.1187146, "address": "7C:0A:3F:83:E3:7F", "rssi_dbm": -82, "decoded": {"local_name": null, "manufacturer_data": {"0x75": "42040180667c0a3f83e37f7e0a3f83e37e01d0a800000000"}}}
