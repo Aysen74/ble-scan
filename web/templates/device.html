@@ -4,6 +4,7 @@
 <h1>Устройство: {{ device.name or 'Unknown' }}</h1>
 
 <div class="device-info">
+    <!-- Ряд 1 -->
     <div class="info-card">
         <h3>Основная информация</h3>
         <p><strong>MAC:</strong> {{ device.macs[0] if device.macs else 'N/A' }}</p>
@@ -28,23 +29,44 @@
         <p><strong>Среднее:</strong> {{ "%.1f"|format(device.interval_mean * 1000) if device.interval_mean else 'N/A' }} мс</p>
     </div>
     
+    <!-- Ряд 2 -->
     <div class="info-card">
         <h3>Временные метки</h3>
         <p><strong>Первый пакет:</strong> {{ device.first_seen|timestamp }}</p>
         <p><strong>Последний пакет:</strong> {{ device.last_seen|timestamp }}</p>
     </div>
-</div>
-
-{% if device.snapshot %}
-<div class="device-info">
+    
     <div class="info-card">
-        <h3>Имя устройства</h3>
-        <p>{{ device.snapshot.local_name or 'Не определено' }}</p>
+        <h3>Service UUIDs</h3>
+        {% if device.snapshot and device.snapshot.service_uuids %}
+        <ul>
+            {% for uuid in device.snapshot.service_uuids %}
+            <li><code>{{ uuid }}</code></li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p>Нет данных</p>
+        {% endif %}
     </div>
     
     <div class="info-card">
+        <h3>TX Power</h3>
+        {% if device.snapshot and device.snapshot.tx_power_dbm is not none %}
+        <p>{{ device.snapshot.tx_power_dbm }} дБм</p>
+        {% else %}
+        <p>Не определено</p>
+        {% endif %}
+    </div>
+    
+    <!-- Ряд 3 -->
+    <div class="info-card">
+        <h3>Имя устройства</h3>
+        <p>{{ device.snapshot.local_name if device.snapshot and device.snapshot.local_name else 'Не определено' }}</p>
+    </div>
+    
+    <div class="info-card full-width">
         <h3>Manufacturer Data</h3>
-        {% if device.snapshot.manufacturer_data %}
+        {% if device.snapshot and device.snapshot.manufacturer_data %}
         <table class="data-table">
             <thead>
                 <tr>
@@ -65,31 +87,7 @@
         <p>Нет данных</p>
         {% endif %}
     </div>
-    
-    <div class="info-card">
-        <h3>Service UUIDs</h3>
-        {% if device.snapshot.service_uuids %}
-        <ul>
-            {% for uuid in device.snapshot.service_uuids %}
-            <li><code>{{ uuid }}</code></li>
-            {% endfor %}
-        </ul>
-        {% else %}
-        <p>Нет данных</p>
-        {% endif %}
-    </div>
-    
-    <div class="info-card">
-        <h3>TX Power</h3>
-        <p>{{ device.snapshot.tx_power_dbm if device.snapshot.tx_power_dbm is not none else 'Не определено' }} дБм</p>
-    </div>
-    
-    <div class="info-card">
-        <h3>Типы адресов</h3>
-        <p>{{ device.address_types }}</p>
-    </div>
 </div>
-{% endif %}
 
 <h2>История наблюдений</h2>
 {% if history %}
