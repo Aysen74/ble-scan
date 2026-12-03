@@ -14,6 +14,10 @@
             <a href="{{ url_for('alerts') }}">Алерты</a>
             <a href="{{ url_for('analysis') }}">Анализ файла</a>
             <a href="{{ url_for('scan_history') }}">История сканирований</a>
+            {% if session.username %}
+            <span class="user-info">{{ session.username }}</span>
+            <a href="{{ url_for('logout') }}" class="btn-logout">Выйти</a>
+             {% endif %}
         </div>
         <div class="scan-status">
             {% if scan_state and scan_state.is_scanning %}

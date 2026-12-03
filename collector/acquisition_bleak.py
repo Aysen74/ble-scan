@@ -36,7 +36,11 @@ def _normalize_addr_type(val) -> str:
 
 
 def _extract_address_type(device: BLEDevice) -> str:
-    """Кросс-бэкендно пытается достать тип адреса, не полагаясь на dict.get."""
+    """
+    Кросс-бэкендное извлечение типа адреса.
+    Только реальные методы (WinRT/BlueZ), без эвристики по MAC.
+    Если тип не удалось определить — возвращает "unknown".
+    """
     details = getattr(device, "details", None)
 
     # 1) dict-like (Linux/BlueZ, старые версии bleak)
@@ -47,16 +51,25 @@ def _extract_address_type(device: BLEDevice) -> str:
                 return _normalize_addr_type(val)
 
     # 2) object with attributes (WinRT RawAdvData и т.п.)
-    for attr in ("address_type", "AddressType", "address-type"):
-        val = getattr(details, attr, None)
-        if val is not None:
-            return _normalize_addr_type(val)
+    if details is not None:
+        for attr in ("address_type", "AddressType", "address-type"):
+            val = getattr(details, attr, None)
+            if val is not None:
+                return _normalize_addr_type(val)
+        
+        # WinRT: BluetoothAddressType вложен в Advertisement
+        adv = getattr(details, "Advertisement", None)
+        if adv is not None:
+            val = getattr(adv, "BluetoothAddressType", None)
+            if val is not None:
+                return _normalize_addr_type(val)
 
     # 3) некоторые бэкенды кладут тип прямо на device
     val = getattr(device, "address_type", None)
     if val is not None:
         return _normalize_addr_type(val)
 
+    # Тип не удалось определить — возвращаем unknown
     return "unknown"
 
 

@@ -7,9 +7,9 @@ import threading
 import time
 from datetime import datetime
 from pathlib import Path
-
-from flask import Flask, render_template, request, redirect, url_for, flash, send_file
-
+from functools import wraps
+from flask import Flask, render_template, request, redirect, url_for, flash, send_file, session
+from flask_wtf.csrf import CSRFProtect
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
@@ -22,11 +22,26 @@ from analyzers.network import NetworkAnalyzer
 from analyzers.physical import PhysicalAnalyzer
 
 app = Flask(__name__)
-app.secret_key = 'ble-privacy-monitor-secret-key'
-
+app.secret_key = 'ble-privacy-monitor-secret-key-change-in-production'
+csrf = CSRFProtect(app)
 # Инициализация БД при старте
 db.init_db()
+def _ensure_default_user():
+    with db.connect() as c:
+        users = c.execute("SELECT COUNT(*) as cnt FROM users").fetchone()
+        if users["cnt"] == 0:
+            db.create_user(c, "admin", "admin123")
+            print("Создан пользователь по умолчанию: admin / admin123")
 
+_ensure_default_user()
+def login_required(f):
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if 'user_id' not in session:
+            flash('Требуется авторизация', 'warning')
+            return redirect(url_for('login', next=request.url))
+        return f(*args, **kwargs)
+    return decorated_function
 # ------------------------------------------------------------------
 # Состояние сканирования (глобальное, разделяется между потоками)
 # ------------------------------------------------------------------
@@ -47,7 +62,35 @@ def timestamp_filter(value):
     if value is None:
         return 'N/A'
     return datetime.fromtimestamp(float(value)).strftime('%Y-%m-%d %H:%M:%S')
+# ------------------------------------------------------------------
+# Аутентификация
+# ------------------------------------------------------------------
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    if request.method == 'POST':
+        username = request.form.get('username', '').strip()
+        password = request.form.get('password', '')
+        
+        with db.connect() as c:
+            user = db.verify_user(c, username, password)
+        
+        if user:
+            session['user_id'] = user['id']
+            session['username'] = user['username']
+            flash(f'Добро пожаловать, {user["username"]}!', 'success')
+            next_page = request.args.get('next', url_for('index'))
+            return redirect(next_page)
+        else:
+            flash('Неверный логин или пароль', 'error')
+    
+    return render_template('login.html')
 
+@app.route('/logout')
+@login_required
+def logout():
+    session.clear()
+    flash('Вы вышли из системы', 'info')
+    return redirect(url_for('login'))
 
 # ------------------------------------------------------------------
 # Фоновый поток сканирования
@@ -143,6 +186,7 @@ def _scan_worker():
 # Роуты
 # ------------------------------------------------------------------
 @app.route('/')
+@login_required
 def index():
     """Главная страница — список устройств из БД."""
     with db.connect() as conn:
@@ -165,6 +209,7 @@ def index():
 
 
 @app.route('/start_scan', methods=['POST'])
+@login_required
 def start_scan():
     """Запуск сканирования BLE."""
     if scan_state["is_scanning"]:
@@ -181,6 +226,7 @@ def start_scan():
 
 
 @app.route('/stop_scan', methods=['POST'])
+@login_required
 def stop_scan():
     """Остановка сканирования BLE."""
     if not scan_state["is_scanning"]:
@@ -196,6 +242,7 @@ def stop_scan():
     return redirect(url_for('index'))
 
 @app.route('/download_capture')
+@login_required
 def download_capture():
     """Скачивание файла с сырыми данными сканирования."""
     capture_path = ROOT / "data" / "raw" / "web_capture.jsonl"
@@ -210,6 +257,7 @@ def download_capture():
         mimetype='application/json'
     )
 @app.route('/device/<signature>')
+@login_required
 def device_detail(signature):
     """Детальная информация об устройстве."""
     with db.connect() as conn:
@@ -235,6 +283,7 @@ def device_detail(signature):
     return render_template('device.html', device=device, history=history)
 
 @app.route('/cleanup_scans', methods=['POST'])
+@login_required
 def cleanup_scans():
     """Очистка старых сканирований."""
     days = int(request.form.get('days', 30))
@@ -243,6 +292,7 @@ def cleanup_scans():
     flash(f'Удалено {deleted} старых сканирований', 'success')
     return redirect(url_for('scan_history'))
 @app.route('/alerts')
+@login_required
 def alerts():
     """Журнал алертов."""
     status = request.args.get('status')
@@ -252,6 +302,7 @@ def alerts():
 
 
 @app.route('/alert/<int:alert_id>/status', methods=['POST'])
+@login_required
 def update_alert_status(alert_id):
     """Изменение статуса алерта."""
     new_status = request.form.get('status')
@@ -263,6 +314,7 @@ def update_alert_status(alert_id):
 
 
 @app.route('/analysis', methods=['GET', 'POST'])
+@login_required
 def analysis():
     """Анализ JSONL-файла."""
     results = None
@@ -299,6 +351,7 @@ def analysis():
     return render_template('analysis.html', results=results)
 
 @app.route('/scan_history')
+@login_required
 def scan_history():
     """История сканирований."""
     with db.connect() as conn:
@@ -315,6 +368,7 @@ def scan_history():
 
 
 @app.route('/download_scan/<int:session_id>')
+@login_required
 def download_scan(session_id):
     """Скачивание файла сканирования по id."""
     with db.connect() as conn:
@@ -338,6 +392,7 @@ def download_scan(session_id):
 
 
 @app.route('/delete_scan/<int:session_id>', methods=['POST'])
+@login_required
 def delete_scan(session_id):
     """Удаление сканирования (запись + файл)."""
     with db.connect() as conn:

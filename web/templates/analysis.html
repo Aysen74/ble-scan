@@ -4,6 +4,7 @@
 <h1>Анализ JSONL-файла</h1>
 
 <form method="POST" class="analysis-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <label for="file_path">Путь к файлу:</label>
     <input type="text" id="file_path" name="file_path" 
            value="data/raw/real_capture.jsonl" class="input-field">

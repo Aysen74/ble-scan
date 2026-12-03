@@ -7,6 +7,7 @@ import sqlite3
 import time
 from contextlib import contextmanager
 from pathlib import Path
+from werkzeug.security import generate_password_hash, check_password_hash
 
 ROOT = Path(__file__).resolve().parent.parent
 DB_PATH = ROOT / "data" / "ble.db"
@@ -71,6 +72,12 @@ CREATE TABLE IF NOT EXISTS scan_sessions(
   note TEXT,
   started_at REAL,
   ended_at REAL
+);
+CREATE TABLE IF NOT EXISTS users(
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  username TEXT UNIQUE NOT NULL,
+  password_hash TEXT NOT NULL,
+  created_at REAL
 );
 """
 
@@ -348,3 +355,22 @@ def get_scan_session(c, session_id: int):
 def delete_scan_session(c, session_id: int):
     """Удаляет запись о сканировании."""
     c.execute("DELETE FROM scan_sessions WHERE id=?", (session_id,))
+
+def create_user(c, username: str, password: str) -> int:
+    """Создаёт пользователя с хешированным паролем. Возвращает id."""
+    pwd_hash = generate_password_hash(password, method='scrypt')
+    cur = c.execute(
+        "INSERT INTO users(username, password_hash, created_at) VALUES(?,?,?)",
+        (username, pwd_hash, time.time())
+    )
+    return cur.lastrowid
+
+def verify_user(c, username: str, password: str) -> dict | None:
+    """Проверяет учётные данные. Возвращает пользователя или None."""
+    user = c.execute(
+        "SELECT id, username, password_hash FROM users WHERE username=?",
+        (username,)
+    ).fetchone()
+    if user and check_password_hash(user["password_hash"], password):
+        return dict(user)
+    return None

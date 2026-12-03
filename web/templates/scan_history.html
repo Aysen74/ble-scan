@@ -45,6 +45,7 @@
                 <form method="POST" action="{{ url_for('delete_scan', session_id=s.id) }}"
                       style="display: inline;"
                       onsubmit="return confirm('Удалить сканирование и его файл?');">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                     <button type="submit" class="btn btn-danger">🗑 Удалить</button>
                 </form>
             </td>
@@ -54,5 +55,5 @@
 </table>
 {% else %}
 <p class="empty-state">История сканирований пуста. Нажмите "Начать сканирование" для создания записей.</p>
-{% endif %}
+{% endif %} 
 {% endblock %}

@@ -23,10 +23,12 @@
         <!-- Кнопки управления сканированием -->
         {% if scan_state and scan_state.is_scanning %}
             <form method="POST" action="{{ url_for('stop_scan') }}" style="display: inline;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <button type="submit" class="btn btn-stop">⏹ Остановить</button>
             </form>
         {% else %}
             <form method="POST" action="{{ url_for('start_scan') }}" style="display: inline;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <button type="submit" class="btn btn-start">▶ Начать сканирование</button>
             </form>
         {% endif %}
