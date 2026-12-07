@@ -335,10 +335,11 @@ def analysis():
                 profiler = DeviceProfiler(window=256)
                 for r in records:
                     profiler.process_record(r)
-                profiler.merge_by_mac()
+                merge_profiles_by_mac(profiler)
                 profiles = list(profiler.profiles.values())
 
                 decisions = evaluate(profiles)
+                persist.save_decisions(decisions)
                 results = {
                     'file': path.name,
                     'records': len(records),
